@@ -43,11 +43,10 @@ e2e/.auth/
 # *.local.md alongside them, which is never committed.
 docs/deployment/*.local.md
 
-# Private planning and agent-tooling docs: they reference the closed-source
-# marketplace apps and the private GitLab tracker, which must not appear in
-# this public repo. Keep them local only.
+# Agent-tooling docs: they reference the private tracker, so they stay local.
+# (docs/plans is tracked on purpose: the public release drops it, and CI's
+# public_core job skips it.)
 docs/agents
-docs/plans
 CLAUDE.local.md
 
 # Local server output (docs/agents/local-dev.md)
