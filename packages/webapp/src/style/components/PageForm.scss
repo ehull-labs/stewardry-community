@@ -1,0 +1,199 @@
+// .page-form
+//   > .page-form__header
+//   > .page-form__content
+//   > .page-form__floating-actions
+.page-form {
+  --color-page-form-header-background: var(--color-stewardry-paper);
+  --color-page-form-header-border: var(--color-stewardry-ruled);
+  
+  --color-page-form-floating-actions-background: var(--color-stewardry-paper);
+  --color-page-form-floating-actions-border: var(--color-stewardry-ruled);
+  --color-page-form-floating-actions-shadow: rgba(0, 0, 0, 0.05);
+
+  .bp4-dark & {    
+    --color-page-form-header-background: var(--color-dark-gray1);
+    --color-page-form-header-border: rgba(255, 255, 255, 0.1);
+    
+    --color-page-form-floating-actions-background: var(--color-dark-gray1);
+    --color-page-form-floating-actions-border: var(--color-dark-gray4);
+    --color-page-form-floating-actions-shadow: rgba(0, 0, 0, 0.05);
+  }  
+  $self: '.page-form';
+  min-width: 0;
+  padding-bottom: 20px;
+
+  &__floating-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 14px 18px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    background: var(--color-page-form-floating-actions-background);
+    border-top: 1px solid var(--color-page-form-floating-actions-border);
+    box-shadow: 0px -1px 4px 0px var(--color-page-form-floating-actions-shadow);
+    z-index: 17;
+
+    .bp4-button-group{
+      
+      .bp4-button{
+        &:not(:last-child),
+        &.bp4-popover-wrapper:not(:last-child) {
+          border-right: 1px solid rgba(92, 112, 127, 0.3);
+          margin-right: 0;
+
+          &.bp4-intent-primary{
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+          }
+        }
+      }
+    }
+  }
+  &--strip {
+    #{$self}__header-fields {
+      width: 85%;
+
+      .bp4-form-group{
+        margin-bottom: 16px;
+      }
+
+      > .bp4-form-group:last-of-type{
+        margin-bottom: 0;
+      }
+    }
+    #{$self}__header {
+      background-color: var(--color-page-form-header-background);
+      border-bottom: 1px solid var(--color-page-form-header-border);
+      padding: 25px 32px;
+
+      .bp4-form-group.bp4-inline label.bp4-label {
+        font-weight: 500;
+      }
+    }
+
+    #{$self}__body {
+      padding: 18px 32px 0;
+    }
+
+    #{$self}__footer {
+      margin: 20px 0 0 0;
+      padding-left: 32px;
+      padding-right: 32px;
+      padding-bottom: 20px;
+
+      label.bp4-label{
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+@media (max-width: ($bp-tablet - 1px)) {
+  .page-form {
+    $self: '.page-form';
+    padding-bottom: 88px;
+
+    &__floating-actions {
+      width: auto;
+      padding: 12px 16px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+
+      .has-mini-sidebar & {
+        left: 0;
+      }
+    }
+
+    &--strip {
+      #{$self}__header-fields {
+        width: 100%;
+        min-width: 0;
+      }
+
+      #{$self}__header {
+        padding: 20px;
+      }
+
+      #{$self}__body {
+        min-width: 0;
+        padding: 18px 20px 0;
+      }
+
+      #{$self}__footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    .#{$ns}-tabs {
+      min-width: 0;
+    }
+
+    .#{$ns}-tab-list {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      white-space: nowrap;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      .#{$ns}-tab {
+        flex: 0 0 auto;
+        min-height: 44px;
+      }
+    }
+
+    .#{$ns}-tab-panel {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+}
+
+@media (max-width: ($bp-phone - 1px)) {
+  .page-form {
+    $self: '.page-form';
+    padding-bottom: 84px;
+
+    &__floating-actions {
+      padding: 12px;
+
+      .bp4-button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        .bp4-button {
+          min-height: 40px;
+
+          &:not(:last-child),
+          &.bp4-popover-wrapper:not(:last-child) {
+            border-right: 0;
+          }
+        }
+      }
+    }
+
+    &--strip {
+      #{$self}__header-fields {
+        width: 100%;
+      }
+
+      #{$self}__header {
+        padding: 18px 16px;
+      }
+
+      #{$self}__body {
+        padding: 16px 16px 0;
+      }
+
+      #{$self}__footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  }
+}

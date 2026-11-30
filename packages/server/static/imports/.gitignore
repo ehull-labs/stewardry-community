@@ -1,0 +1,4 @@
+# Uploaded import files land here while they are processed; never commit them.
+*
+!.gitignore
+!.gitkeep

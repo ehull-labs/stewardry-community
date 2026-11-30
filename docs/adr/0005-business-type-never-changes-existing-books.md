@@ -1,0 +1,5 @@
+# Business type shapes a new organisation's books, never existing ones
+
+An organisation's business type decides the chart of accounts, VAT rates and accounting basis it starts with, but choosing or changing the type later (in Preferences, or when an existing organisation picks one for the first time) never adds, removes or rewrites accounts, rates or the basis. Re-seeding live books would mangle their history, and the common real change, a sole trader incorporating, is a new business that starts new books on the company's first day. So picking "Limited company" on an existing organisation will not add Share Capital: the owner adds accounts as they always could.
+
+Labelling is not rewriting. Giving existing accounts their default tax labels (tax category and the disallowable switch), matched by their seeded account code and only where the owner has not set or changed them, moves no money and changes no ledger, so it is allowed under this decision. Adding accounts to an existing organisation's chart is still not.

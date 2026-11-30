@@ -1,0 +1,965 @@
+@import '../../_base.scss';
+$dashboard-views-bar-height: 44px;
+
+.dashboard-layout {
+  display: flex;
+  height: 100vh;
+
+  &__main {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+
+    // Ensure react-split-pane fills the container
+    > .SplitPane {
+      position: relative !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+  }
+}
+
+.dashboard {
+  display: flex;
+  height: 100vh;
+
+  &__topbar {
+    width: 100%;
+    min-height: 60px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    background-color: var(--color-dashboard-topbar-background);
+    border-bottom: 1px solid var(--color-dashboard-topbar-border-color);
+
+    &-right,
+    &-left {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    &-left {
+      flex: 1 1 auto;
+    }
+
+    &-right {
+      flex: 0 0 auto;
+    }
+
+    &-actions {
+    }
+
+    &-sidebar-toggle {
+      display: flex;
+      align-items: center;
+      margin-left: 2px;
+
+      .bp4-button.bp4-minimal {
+        &,
+        .bp4-dark & {
+          color: var(--color-sidebar-toggle);
+        }
+
+        &,
+        &:hover,
+        &:focus {
+          border-radius: 0;
+          box-shadow: none;
+          background-color: transparent;
+          border: 0;
+        }
+      }
+    }
+
+    &-navbar {
+      display: flex;
+      align-items: center;
+      margin-right: 4px;
+
+      &,
+      .bp4-dark & {
+        box-shadow: 0 0 0;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        height: auto;
+      }
+
+      .#{$ns}-navbar-group {
+        height: auto;
+      }
+      .#{$ns}-button {
+        color: var(--color-primary);
+        font-weight: 500;
+        font-size: 14px;
+
+        &:hover,
+        &:focus {
+          background-color: rgba(184, 115, 51, 0.1);
+        }
+
+        .#{$ns}-icon {
+          color: var(--color-primary);
+        }
+      }
+
+      .bp4-navbar-divider {
+        margin: 0 8px;
+      }
+
+      .form-group-quick-new-downDrop {
+        .bp4-popover-target .bp4-button {
+          color: var(--color-primary);
+        }
+
+        .bp4-button::after {
+          content: none;
+        }
+      }
+    }
+
+    &-user {
+      display: flex;
+      align-items: center;
+      margin-right: 14px;
+
+      .bp4-button:not([class*='bp4-intent-']):not(.bp4-minimal) {
+        padding: 0;
+        background-size: contain;
+        border-radius: 50%;
+        height: 32px;
+        width: 32px;
+
+        .user-text {
+          font-size: 12px;
+          color: #101a1d;
+        }
+
+        &,
+        &:hover,
+        &:focus {
+          background-color: var(--color-accent);
+          border: 0;
+          box-shadow: none;
+        }
+      }
+    }
+
+    &-subscription-msg {
+      display: flex;
+      flex-direction: row;
+      padding-right: 6px;
+      font-size: 12px;
+
+      span {
+        margin: auto;
+      }
+    }
+  }
+
+  &__breadcrumbs {
+    display: flex;
+    margin-left: 16px;
+    align-items: center;
+
+    // Breadcrumbs component.
+    .#{$ns}-breadcrumbs-collapsed {
+      background: $light-gray3;
+
+      &:hover {
+        background: $light-gray2;
+      }
+
+      .bp4-dark & {
+        background: var(--color-dark-gray4);
+
+        &:hover {
+          background: var(--color-dark-gray5);
+        }
+      }
+      &::before {
+        background: escape-svg($breadcrumbs-collapsed-icon) center center;
+        width: 15px;
+        height: 15px;
+      }
+    }
+  }
+
+  &__back-link {
+    margin-left: 20px;
+    display: flex;
+
+    a {
+      margin: auto 0;
+      /*!rtl:ignore*/
+      direction: ltr;
+    }
+  }
+
+  &__organization-name {
+    font-size: 14px;
+    font-weight: 400;
+    color: #818ca9;
+    margin: 0 0 0 15px;
+    display: flex;
+    align-items: center;
+  }
+
+  &__actions-bar {
+    border-bottom: 2px solid var(--color-dashboard-actionsbar-border);
+
+    .bp4-navbar-divider {
+      border-left-color: var(--color-dashboard-actionsbar-divider);
+    }
+
+    .#{$ns}-navbar {
+      box-shadow: none;
+      padding-left: 12px;
+      padding-right: 12px;
+      background-color: var(--color-dashboard-navbar-background);
+
+      &,
+      &-group {
+        height: 40px;
+      }
+
+      .#{$ns}-navbar-divider {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .#{$ns}-button {
+        color: var(--color-dashboard-navbar-item-text);
+        padding: 8px 12px;
+
+        &:hover {
+          background: var(--color-dashboard-navbar-item-hover-background);
+          color: var(--color-dashboard-navbar-item-hover-text);
+        }
+        &.bp4-minimal:active,
+        &.bp4-minimal.bp4-active {
+          background: var(--color-dashboard-navbar-item-active-background);
+          color: var(--color-dashboard-navbar-item-active-text);
+        }
+        &.bp4-disabled {
+          background: transparent;
+          color: rgba(61, 58, 51, 0.45);
+        }
+        &.has-active-filters {
+          &,
+          &.bp4-active,
+          &:active {
+            background: rgba(22, 90, 54, 0.12);
+          }
+        }
+
+        .#{$ns}-icon {
+          // color: var(--color-dashboard-navbar-item-icon);
+        }
+
+        &.#{$ns}-minimal.#{$ns}-intent-danger {
+          color: var(--color-danger);
+
+          &:not(.bp4-disabled):hover,
+          &:not(.bp4-disabled):focus {
+            background: rgba(142, 47, 47, 0.1);
+          }
+          &.bp4-disabled {
+            color: rgba(142, 47, 47, 0.6);
+          }
+        }
+        &.#{$ns}-minimal.#{$ns}-intent-success {
+          color: var(--color-green-400);
+
+          &:hover,
+          &:focus {
+            background: rgba(35, 133, 81, 0.1);
+            color: var(--color-green-400);
+          }
+        }
+
+        &.#{$ns}-minimal.#{$ns}-intent-warning {
+          color: var(--color-orange-300);
+        }
+        &.#{$ns}-minimal.#{$ns}-intent-primary {
+          color: var(--color-primary);
+
+          &:hover,
+          &:focus {
+            color: var(--color-primary);
+            background: rgba(18, 59, 92, 0.08);
+          }
+        }
+
+        &.button--blue-highlight {
+          background-color: #e4ecf1;
+
+          &:hover,
+          &:focus {
+            background-color: darken(#e4ecf1, 2.5%);
+          }
+        }
+
+        &.button--gray-highlight {
+          background-color: rgba(18, 59, 92, 0.1);
+        }
+      }
+
+      .button--table-views {
+        .#{$ns}-icon {
+          color: var(--color-primary);
+        }
+
+        .#{$ns}-button-text {
+          margin-right: 2px;
+        }
+
+        .#{$ns}-icon-caret-down {
+          margin-right: 0;
+        }
+      }
+
+      .bp4-control.bp4-switch {
+        margin-bottom: 0;
+        margin-left: 8px;
+        color: var(--color-dashboard-navbar-item-text);
+
+        .bp4-control-indicator {
+          height: 16px;
+          min-width: 1.8em;
+        }
+
+        .bp4-control-indicator::before {
+          box-shadow: 0 0 0;
+        }
+
+        input ~ .bp4-control-indicator {
+          background: rgba(167, 182, 194, 0.55);
+        }
+
+        input:checked ~ .bp4-control-indicator {
+          background: var(--color-primary);
+        }
+      }
+    }
+  }
+
+  &__breadcrumbs {
+    display: flex;
+    align-items: center;
+    margin-left: 1rem;
+  }
+
+  &__title {
+    align-items: center;
+    display: flex;
+    min-width: 0;
+    margin-left: 2px;
+
+    h1 {
+      font-size: 22px;
+      color: var(--color-dashboard-topbar-title-text);
+      font-weight: 500;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    h3 {
+    }
+
+    .button--view-edit {
+      svg {
+        color: #929699;
+      }
+
+      &:hover,
+      &:focus {
+        svg {
+          color: #5c7080;
+        }
+      }
+    }
+  }
+
+  &__hint {
+    display: inline-block;
+    margin-top: 4px;
+    margin-left: 4px;
+  }
+
+  &__subtitle {
+  }
+
+  &__insider {
+  }
+
+  &__offline-badge {
+    display: flex;
+    align-items: center;
+    padding: 0px 6px;
+    height: 24px;
+    border-radius: 4px;
+    margin-right: 18px;
+    white-space: nowrap;
+    font-size: 14px;
+    color: rgba(22, 12, 12, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    margin: auto;
+    margin-left: 12px;
+  }
+
+  &-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 850px;
+
+    .sidebar--mini-sidebar + & {
+      margin-left: 50px;
+      width: calc(100% - 50px);
+    }
+  }
+
+  &__insider {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 0;
+    background-color: var(--color-dashboard-insider-background);
+
+    > .dashboard__loading-indicator {
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+  }
+
+  &__page {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 0;
+  }
+
+  &__fallback-loading {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-dashboard-fallback-loading-background);
+    height: 100%;
+
+    .bp4-spinner {
+      margin: auto;
+    }
+  }
+
+  &__page-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 0;
+    min-width: 0;
+
+    > * {
+      min-width: 0;
+    }
+
+    .bigcapital-datatable {
+      .table {
+        .thead,
+        .tbody {
+          .th.selection,
+          .td.selection {
+            padding-left: 16px;
+          }
+        }
+      }
+    }
+
+    .dashboard__loading-indicator {
+      padding-top: 150px;
+    }
+  }
+
+  &__centered-empty-status {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    margin: auto;
+
+    .datatable-empty-status {
+      margin: auto;
+      padding-bottom: 40px;
+    }
+  }
+
+  &__datatable {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--color-dashboard-datatable-background);
+    margin: 22px 32px;
+    border: 1px solid var(--color-dashboard-datatable-border);
+
+    .bigcapital-datatable {
+      display: flex;
+      flex-direction: column;
+      flex: 1 0 0;
+
+      .pagination {
+        margin-top: auto;
+      }
+
+      &:not(.has-pagination) {
+        padding-bottom: 30px;
+      }
+    }
+
+    .datatable-empty-status {
+      margin-top: auto;
+      margin-bottom: auto;
+      padding-bottom: 20px;
+    }
+  }
+
+  &__preferences-topbar {
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding: 8px 0;
+    border-top: 1px solid var(--color-dashboard-actionsbar-border);
+
+    .footer-links {
+      text-align: center;
+
+      > div {
+        font-size: 12px;
+        margin-right: 20px;
+        display: inline;
+
+        a {
+          color: #8c8c8c;
+
+          &:hover {
+            color: var(--color-primary);
+          }
+        }
+      }
+    }
+  }
+
+  &__card {
+    border: 1px solid var(--color-dashboard-card-border);
+    background: var(--color-dashboard-card-background);
+
+    &--page {
+      flex: 1 0 0;
+      margin: 20px;
+    }
+  }
+
+  &__error-boundary {
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: auto;
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      margin: 0px 0 10px;
+      color: var(--color-dashboard-error-boundary-title-text);
+    }
+    p {
+      font-size: 16px;
+      color: var(--color-dashboard-error-boundary-description-text);
+      opacity: 0.8;
+    }
+    .bp4-icon {
+      margin-top: 6px;
+
+      path {
+        fill: var(--color-dashboard-error-boundary-logo);
+      }
+    }
+  }
+}
+
+.tabs--dashboard-views {
+  user-select: none;
+
+  .#{$ns}-tab {
+    color: var(--color-stewardry-muted);
+    font-size: 14px;
+    line-height: $dashboard-views-bar-height - 2px;
+    font-weight: 400;
+    padding: 0;
+    margin-right: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 2px;
+
+    &[aria-selected='true'] {
+      color: var(--color-content-tab-active-text);
+      font-weight: 600;
+    }
+  }
+
+  .#{$ns}-tab-indicator-wrapper {
+    .#{$ns}-tab-indicator {
+      height: 2px;
+    }
+  }
+
+  .button--new-view {
+    margin: 0;
+    height: $dashboard-views-bar-height;
+    min-width: 35px;
+    padding-left: 5px;
+    padding-right: 5px;
+
+    &,
+    &:hover,
+    &:active,
+    &:focus {
+      background: transparent;
+      border: 0;
+      box-shadow: 0 0 0;
+    }
+
+    .#{$ns}-icon {
+      color: var(--color-stewardry-muted);
+    }
+  }
+}
+
+.navbar--dashboard-views {
+  box-shadow: 0 0 0;
+  border-bottom: 1px solid var(--color-dashboard-actionsbar-border);
+  height: $dashboard-views-bar-height;
+  padding: 0 20px;
+
+  .bp4-navbar-group {
+    height: $dashboard-views-bar-height;
+  }
+
+  .bp4-tab[aria-selected='true'] {
+    box-shadow: inset 0 -2px 0 var(--color-content-tab-active-border);
+  }
+
+  .bp4-button {
+    &:hover {
+      background: var(--color-dashboard-navbar-item-hover-background);
+      color: var(--color-dashboard-navbar-item-hover-text);
+    }
+  }
+}
+
+// The drawer and its backdrop start where the topbar ends. Published as a
+// custom property because the two live in different stylesheets, and a
+// hardcoded copy drifted by 4px the moment the phone breakpoint shortened
+// the bar.
+:root {
+  --dashboard-topbar-height: 56px;
+}
+
+@media (max-width: ($bp-phone - 1px)) {
+  :root {
+    --dashboard-topbar-height: 52px;
+  }
+}
+
+@media (max-width: ($bp-tablet - 1px)) {
+  .dashboard-layout,
+  .dashboard-layout__main,
+  .dashboard,
+  .dashboard-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-layout,
+  .dashboard,
+  .dashboard-content {
+    height: 100dvh;
+  }
+
+  .dashboard-content,
+  .dashboard__page {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .dashboard__page-content {
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+  }
+
+  // Card/detail pages should contribute their height to the dashboard scroll
+  // container on compact screens. Table pages keep their own panel scroll.
+  .dashboard__page-content--mobile-flow,
+  .dashboard__insider--cashflow-accounts .dashboard__page-content {
+    flex: 0 0 auto;
+    overflow-x: clip;
+    overflow-y: visible;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  @supports selector(:has(*)) {
+    .dashboard__page-content:not(:has(.dashboard__datatable)):not(
+        :has(.bigcapital-datatable)
+      ) {
+      flex: 0 0 auto;
+      overflow-x: clip;
+      overflow-y: visible;
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+  }
+
+  .dashboard__insider {
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dashboard__topbar {
+    min-height: var(--dashboard-topbar-height);
+    padding-right: 8px;
+
+    &-left {
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+
+    &-right {
+      max-width: 52vw;
+      overflow: hidden;
+    }
+
+    &-sidebar-toggle {
+      margin-left: 0;
+
+      .bp4-button {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
+
+    // The account avatar is its own control, outside the navbar group.
+    &-user .bp4-button {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    &-navbar {
+      margin-right: 0;
+
+      .#{$ns}-navbar-group {
+        gap: 2px;
+      }
+
+      .#{$ns}-button {
+        // 44px is the floor, not a phone-only nicety — fingers are the same
+        // size on a tablet.
+        min-width: 44px;
+        min-height: 44px;
+        padding: 8px;
+      }
+
+      .#{$ns}-button-text {
+        display: none;
+      }
+
+      .#{$ns}-navbar-divider {
+        display: none;
+      }
+    }
+
+    &-user {
+      margin-right: 0;
+    }
+  }
+
+  .dashboard__title {
+    flex: 1 1 auto;
+    overflow: hidden;
+
+    h1 {
+      font-size: 18px;
+    }
+  }
+
+  .dashboard__hint,
+  .dashboard__breadcrumbs,
+  .dashboard__back-link,
+  .dashboard__organization-name {
+    display: none;
+  }
+
+  .dashboard__actions-bar {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    border-bottom-width: 1px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .navbar--dashboard-actions-bar {
+      width: max-content;
+      min-width: 100%;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .#{$ns}-navbar-group {
+      height: 44px;
+      min-width: max-content;
+    }
+
+    .#{$ns}-button {
+      // 44 both ways. The icon-only controls here — refresh, column settings,
+      // row density — were 32px wide, a target you aim at rather than one you
+      // simply hit. The bar scrolls, so the extra width costs nothing.
+      min-height: 44px;
+      min-width: 44px;
+      padding-left: 10px;
+      padding-right: 10px;
+      touch-action: manipulation;
+    }
+
+    .#{$ns}-control.#{$ns}-switch {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
+  .dashboard__datatable {
+    margin: 12px;
+    overflow: hidden;
+  }
+
+  // The touch floor is not a phone-only courtesy: the drawer shell starts
+  // below 1024px, so everything here is being driven by a finger. Height only
+  // — the 16px input rule stays on phones, where iOS zooms the page on focus,
+  // rather than loosening tablet form density for no reason.
+  body .#{$ns}-button:not(.#{$ns}-small) {
+    min-height: 44px;
+  }
+
+  .dashboard__card--page {
+    margin: 12px;
+    min-width: 0;
+  }
+
+  .navbar--dashboard-views {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .#{$ns}-navbar-group,
+    .#{$ns}-tab-list {
+      min-width: max-content;
+    }
+
+    .#{$ns}-tab {
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+  }
+}
+
+@media (max-width: ($bp-phone - 1px)) {
+  .dashboard__topbar {
+    gap: 2px;
+    min-height: var(--dashboard-topbar-height);
+
+    &-right {
+      max-width: none;
+      flex: 0 0 auto;
+    }
+
+    // The account avatar is its own control, not part of the navbar group,
+    // and was the last thing left under the touch floor.
+    &-user {
+      .#{$ns}-button {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
+
+    &-navbar {
+      .#{$ns}-button {
+        min-width: 44px;
+        min-height: 40px;
+        padding-left: 7px;
+        padding-right: 7px;
+      }
+    }
+
+    &-user {
+      .bp4-button:not([class*='bp4-intent-']):not(.bp4-minimal) {
+        width: 34px;
+        height: 34px;
+      }
+    }
+  }
+
+  .dashboard__title h1 {
+    font-size: 16px;
+  }
+
+  .dashboard__datatable,
+  .dashboard__card--page {
+    margin: 8px;
+  }
+}
+
+.navbar--omnibar {
+  -webkit-filter: blur(0);
+  filter: blur(0);
+  opacity: 1;
+  top: 20vh;
+  left: calc(50% - 250px);
+  z-index: 21;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px rgba(16, 22, 26, 0.1),
+    0 4px 8px rgba(16, 22, 26, 0.2),
+    0 18px 46px 6px rgba(16, 22, 26, 0.2);
+  background-color: var(--color-universal-search-background);
+  width: 600px;
+
+  .bp4-input {
+    padding-left: 40px !important;
+  }
+}
+
+@media (max-width: ($bp-phone - 1px)) {
+  .navbar--omnibar {
+    top: 12vh;
+    left: 16px;
+    width: calc(100vw - 32px);
+  }
+}
+
+.menu--logged-user-dropdown {
+  .menu-item--profile {
+    .org {
+      font-size: 12px;
+      color: var(--color-stewardry-muted);
+    }
+  }
+}

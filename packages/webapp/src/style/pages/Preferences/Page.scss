@@ -1,0 +1,153 @@
+@import '../../_base.scss';
+
+.dashboard-content--preferences {
+  flex-direction: row;
+  flex: 1 0 0;
+  min-width: auto;
+  background-color: var(--color-preferences-content-background);
+}
+.dashboard {
+  &__preferences-content {
+    flex: 1 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+}
+.preferences-page {
+  --x-color-tab-list-border: var(--color-content-tab-border);
+ 
+  .bp4-dark & {
+    --x-color-tab-list-border: rgba(255, 255, 255, 0.1);
+  }
+  &__inside-content {
+    display: flex;
+    flex-direction: column;
+  
+    &--tabable {
+      margin-left: -25px;
+      margin-right: -25px;
+    }
+    .card{
+      margin: 15px;
+    }
+    .bigcapital-datatable{
+
+      .table .tbody .tbody-inner > .loading{
+        padding: 30px 0;
+      }
+    }
+  }
+  &__inside-content {
+    overflow: auto;
+
+    .#{$ns}-tab-list {
+      border-bottom: 1px solid var(--x-color-tab-list-border);
+      padding-left: 15px;
+      padding-right: 15px;
+      align-items: baseline;
+
+      .#{$ns}-tab {
+        font-weight: 400;
+        line-height: 44px;
+        font-size: 15px;
+      }
+    }
+  }
+
+  &__tabs-extra-actions {
+    margin-left: auto;
+  }
+}
+
+.preferences-page {
+  display: flex;
+  flex: 1 0 0;
+  min-width: 0;
+
+  &__content {
+    flex: 1 0 0;
+    display: flex;
+    flex-direction: column;
+    margin-left: 220px;
+    min-width: 0;
+
+    .dashboard__card {
+      margin: 15px;
+      flex: 1 0 0;
+      min-width: 0;
+    }
+  }
+}
+
+@media (max-width: ($bp-tablet - 1px)) {
+  .dashboard-content--preferences,
+  .preferences-page {
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .dashboard {
+    &__preferences-content {
+      min-width: 0;
+      overflow: hidden;
+    }
+  }
+
+  .preferences-page {
+    &__content {
+      margin-left: 0;
+      min-width: 0;
+      overflow: hidden;
+
+      .dashboard__card {
+        margin: 12px;
+      }
+    }
+
+    &__inside-content {
+      min-width: 0;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+
+      &--tabable {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .#{$ns}-tab-list {
+        align-items: stretch;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-left: 12px;
+        padding-right: 12px;
+        scrollbar-width: none;
+        white-space: nowrap;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+        .#{$ns}-tab {
+          flex: 0 0 auto;
+          line-height: 44px;
+          min-height: 44px;
+        }
+      }
+    }
+
+    &__tabs-extra-actions {
+      flex: 0 0 auto;
+      margin-left: 12px;
+    }
+  }
+}
+
+@media (max-width: ($bp-phone - 1px)) {
+  .preferences-page {
+    &__content {
+      .dashboard__card {
+        margin: 8px;
+      }
+    }
+  }
+}

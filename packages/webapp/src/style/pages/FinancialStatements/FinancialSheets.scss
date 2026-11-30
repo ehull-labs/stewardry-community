@@ -1,0 +1,82 @@
+@import '../../_base.scss';
+
+.financial-reports {
+  padding: 20px 32px;
+
+  .section-title {
+    font-weight: 600;
+    margin-bottom: 1.4rem;
+    font-size: 18px;
+    color: var(--color-report-section-title-text);
+    margin-top: 10px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+    margin-left: 0;
+  }
+  &__item {
+    // The card holds one link and a description, nothing else clickable, so
+    // the whole card becomes the target. Before this only the title text was,
+    // about 22px tall against a 44px floor, inside a 140px card that looked
+    // tappable everywhere. Used by both the reports list and the homepage
+    // shortcuts, which share this markup.
+    position: relative;
+    min-width: 0;
+    min-height: 140px;
+    border: 1px solid var(--color-report-item-border);
+    border-top: 3px solid var(--color-report-item-top-border);
+    background: var(--color-report-item-background);
+    padding: 18px;
+
+    .title {
+      font-size: 16px;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    // Keep the description selectable above the stretched hit area.
+    .desc {
+      position: relative;
+    }
+
+    .desc {
+      color: var(--color-report-item-text);
+      line-height: 1.55;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+  }
+}
+
+@media (max-width: ($bp-tablet - 1px)) {
+  .financial-reports {
+    padding: 16px;
+
+    &__list {
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+  }
+}
+
+@media (max-width: ($bp-phone - 1px)) {
+  .financial-reports {
+    padding: 12px 8px;
+
+    &__list {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    &__item {
+      min-height: 0;
+      padding: 16px;
+    }
+  }
+}

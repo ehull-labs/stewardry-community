@@ -1,0 +1,136 @@
+@import 'src/style/_base.scss';
+
+// The drawer's second level. Slides over the section list rather than beside
+// it, because beside it needs ~490px and a phone has 375px.
+//
+// Positioned against `.dashboard-compact-shell__sidebar`, which is the drawer's
+// fixed box, so the panel covers exactly the drawer and nothing more: the strip
+// of page still visible to its right keeps signalling that a tap out dismisses.
+.sidebar-subpanel {
+  position: absolute;
+  inset: 0;
+  // Must clear `.sidebar`, which sets z-index 16 on itself. Below that the
+  // panel still measures and reads correctly to a test while being painted
+  // under the section list, which is a convincing way to ship nothing.
+  z-index: $sidebar-zindex + 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-sidebar-background);
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 0s linear 200ms;
+  will-change: transform;
+
+  // The panel is focused programmatically and is not in the tab order, so it
+  // carries no ring of its own; the controls inside it still show theirs.
+  &:focus {
+    outline: none;
+  }
+
+  &.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  // Forward slides in from the right, back sends it away to the right. The
+  // direction is the whole explanation of where the section list went.
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &__back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 0;
+    background: transparent;
+    color: var(--color-sidebar-menu-item-text);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    &:hover {
+      background: var(--color-sidebar-menu-item-hover-background);
+    }
+
+    // Never remove the ring: this is the first stop for keyboard users
+    // arriving in the panel.
+    &:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.7);
+      outline-offset: -2px;
+    }
+
+    .#{$ns}-icon {
+      color: rgba(255, 255, 255, 0.72);
+    }
+  }
+
+  &__back-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Reports runs to 25 rows, so this scrolls on its own rather than growing
+  // the drawer.
+  &__menu {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding-bottom: 24px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 20px;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    color: var(--color-sidebar-menu-item-text);
+    font-size: 15px;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      background: var(--color-sidebar-menu-item-hover-background);
+      color: var(--color-sidebar-menu-item-text-hover);
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.7);
+      outline-offset: -2px;
+    }
+  }
+
+  &__label {
+    padding: 14px 20px 6px;
+    color: var(--color-sidebar-menu-label-color);
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+
+    html[lang^='ar'] & {
+      font-size: 12px;
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+  }
+}

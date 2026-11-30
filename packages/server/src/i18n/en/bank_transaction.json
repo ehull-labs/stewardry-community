@@ -1,0 +1,9 @@
+{
+  "field.amount_hint": "Signed amount (use instead of Paid in/out)",
+  "field.paid_in_hint": "Money in / credit column",
+  "field.paid_out_hint": "Money out / debit column",
+  "field.fit_id_hint": "Bank transaction id from OFX, used to skip duplicates",
+  "field.currency_hint": "Optional. Must match the bank account's currency",
+  "field.statement_type_hint": "Optional. The bank's type for the line, e.g. DD or Card payment",
+  "field.balance_hint": "Optional. The running balance, used to check no line is missing"
+}

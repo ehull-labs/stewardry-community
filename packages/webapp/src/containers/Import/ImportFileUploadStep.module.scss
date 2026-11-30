@@ -1,0 +1,27 @@
+.root {
+  margin-top: 2.2rem
+}
+
+.content {
+  flex: 1;
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  padding: 32px 20px;
+  padding-bottom: 80px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.form {
+}
+
+@media (max-width: 639px) {
+  .root {
+    margin-top: 1.25rem;
+  }
+
+  .content {
+    width: 100%;
+    padding: 20px 16px 40px;
+  }
+}

@@ -1,0 +1,171 @@
+:root {
+  --payment-page-background-color: var(--color-stewardry-canvas, #f7f5ef);
+  --payment-page-primary-button: var(--color-primary, #123b5c);
+  --payment-page-paper: var(--color-stewardry-paper, #fdfcf9);
+  --payment-page-border: var(--color-stewardry-line-soft, #eae6da);
+  --payment-page-text: var(--color-stewardry-ink, #2a2a26);
+  --payment-page-muted: var(--color-stewardry-muted, #6b675c);
+}
+
+.rootBodyPage {
+  background: var(--payment-page-background-color);
+  overflow: auto;
+
+  :global(.App) {
+    min-width: 0;
+  }
+}
+
+.root {
+  border-radius: 8px;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  width: min(600px, calc(100vw - 24px));
+  color: var(--payment-page-text);
+  background-color: var(--payment-page-paper);
+  overflow: hidden;
+}
+
+.statusCard {
+  margin: 40px auto;
+  padding: 30px 26px;
+  box-sizing: border-box;
+
+  p {
+    line-height: 1.6;
+    margin: 16px 0;
+  }
+}
+
+.companyLogoWrap {
+  height: 50px;
+  width: 50px;
+  border-radius: 50px;
+  background-color: #dfdfdf;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: 1px solid var(--payment-page-border);
+}
+
+.bigTitle {
+  margin: 0;
+  font-weight: 500;
+  color: var(--payment-page-text);
+  font-size: 26px;
+  line-height: 1.35;
+}
+
+.invoiceDueDate {
+  font-size: 14px;
+}
+
+.invoiceNumber {
+  font-size: 16px;
+  color: var(--payment-page-text);
+  font-weight: 600;
+}
+
+.body {
+  padding: 30px 26px;
+}
+
+.footer {
+  padding: 20px 26px;
+  background-color: var(--color-base-sand-1, #f7f5ef);
+  border-top: 1px solid var(--payment-page-border);
+  border-radius: 0 0 8px 8px;
+  color: var(--payment-page-text);
+  font-size: 12px;
+}
+
+.address {
+  color: var(--payment-page-muted);
+}
+
+.customerName {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--payment-page-text);
+}
+
+.totalItem {
+  padding: 6px 0;
+
+  &.borderBottomGray {
+    border-bottom: 1px solid var(--payment-page-border);
+  }
+  &.borderBottomDark {
+    border-bottom: 1px solid var(--payment-page-text);
+  }
+}
+
+.downloadInvoiceButton:global(.bp4-button.bp4-minimal) {
+  box-shadow: 0 0 0 1px var(--payment-page-border);
+}
+
+.viewInvoiceButton:global(
+    .bp4-button:not([class*='bp4-intent-']):not(.bp4-minimal)
+  ) {
+  background-color: var(--color-button-background);
+}
+
+.buyNote {
+  margin-top: 16px;
+  font-size: 12px;
+}
+
+// Footer
+// -------------------
+.totals {
+  color: var(--payment-page-text);
+}
+
+.footerButtons {
+  margin-top: 20px;
+}
+
+.footerButton {
+  height: 40px;
+  line-height: 40px;
+  font-size: 16px;
+}
+
+.footerText {
+  color: var(--payment-page-muted);
+}
+
+// The attribution sits under the merchant's own footer, so it is legible
+// without competing with it — this is the merchant's customer reading, not
+// ours.
+.poweredByLink {
+  color: inherit;
+  text-decoration: underline;
+
+  &:hover,
+  &:focus {
+    color: inherit;
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 640px) {
+  .root {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .body,
+  .footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .bigTitle {
+    font-size: 22px;
+  }
+
+  .footerButton {
+    min-height: 44px;
+  }
+}

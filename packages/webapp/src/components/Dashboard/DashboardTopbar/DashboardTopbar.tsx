@@ -1,0 +1,178 @@
+import {
+  Navbar,
+  NavbarGroup,
+  NavbarDivider,
+  Button,
+  Classes,
+  Tooltip,
+  Position,
+  MenuItem,
+  Menu,
+} from '@blueprintjs/core';
+import { Popover2 } from '@blueprintjs/popover2';
+import intl from 'react-intl-universal';
+import { useHistory } from 'react-router-dom';
+import {
+  DashboardHamburgerButton,
+  DashboardQuickSearchButton,
+} from './_components';
+import type { WithDashboardProps } from '@/containers/Dashboard/withDashboard';
+import type { WithDashboardActionsProps } from '@/containers/Dashboard/withDashboardActions';
+import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
+import type { WithUniversalSearchActionsProps } from '@/containers/UniversalSearch/withUniversalSearchActions';
+import { FormattedMessage as T, Icon, Hint, If } from '@/components';
+import DashboardBackLink from '@/components/Dashboard/DashboardBackLink';
+import DashboardBreadcrumbs from '@/components/Dashboard/DashboardBreadcrumbs';
+import DashboardTopbarUser from '@/components/Dashboard/TopbarUser';
+import { DialogsName } from '@/constants/dialogs';
+import { SUPPORT_LINK, GUIDES_LINK } from '@/constants/routes';
+import { withDashboard } from '@/containers/Dashboard/withDashboard';
+import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
+import { withDialogActions } from '@/containers/Dialog/withDialogActions';
+import { QuickNewDropdown } from '@/containers/QuickNewDropdown/QuickNewDropdown';
+import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUniversalSearchActions';
+import { compose } from '@/utils';
+
+type DashboardTopbarProps = Pick<
+  WithDashboardProps,
+  'pageTitle' | 'pageHint' | 'editViewId' | 'sidebarExpended'
+> &
+  Pick<WithDashboardActionsProps, 'toggleSidebarExpand'> &
+  Pick<WithUniversalSearchActionsProps, 'openGlobalSearch'> &
+  Pick<WithDialogActionsProps, 'openDialog'>;
+
+/**
+ * Dashboard topbar.
+ */
+function DashboardTopbar({
+  // #withDashboard
+  pageTitle,
+  editViewId,
+  pageHint,
+
+  // #withDashboardActions
+  toggleSidebarExpand,
+
+  // #withDashboard
+  sidebarExpended,
+
+  // #withGlobalSearch
+  openGlobalSearch,
+
+  // #withDialogActions
+  openDialog,
+}: DashboardTopbarProps) {
+  const history = useHistory();
+
+  const handlerClickEditView = () => {
+    history.push(`/custom_views/${editViewId}/edit`);
+  };
+
+  const handleSidebarToggleBtn = () => {
+    toggleSidebarExpand();
+  };
+
+  return (
+    <div className="dashboard__topbar" data-testId={'dashboard-topbar'}>
+      <div className="dashboard__topbar-left">
+        <div className="dashboard__topbar-sidebar-toggle">
+          <Tooltip
+            content={
+              !sidebarExpended ? (
+                <T id={'open_sidebar'} />
+              ) : (
+                <T id={'close_sidebar'} />
+              )
+            }
+            position={Position.RIGHT}
+          >
+            <DashboardHamburgerButton
+              aria-label="Menu"
+              aria-expanded={sidebarExpended}
+              aria-controls="sidebar"
+              onClick={handleSidebarToggleBtn}
+            />
+          </Tooltip>
+        </div>
+
+        <div className="dashboard__title">
+          <h1>{pageTitle}</h1>
+
+          <If condition={!!pageHint}>
+            <div className="dashboard__hint">
+              <Hint content={pageHint} />
+            </div>
+          </If>
+
+          <If condition={!!editViewId}>
+            <Button
+              className={Classes.MINIMAL + ' button--view-edit'}
+              icon={<Icon icon="pen" iconSize={13} />}
+              aria-label="Edit view"
+              onClick={handlerClickEditView}
+            />
+          </If>
+        </div>
+
+        <div className="dashboard__breadcrumbs">
+          <DashboardBreadcrumbs />
+        </div>
+        <DashboardBackLink />
+      </div>
+
+      <div className="dashboard__topbar-right">
+        <Navbar className="dashboard__topbar-navbar">
+          <NavbarGroup>
+            <DashboardQuickSearchButton onClick={() => openGlobalSearch()} />
+            <QuickNewDropdown />
+
+            <Popover2
+              content={
+                <Menu>
+                  <MenuItem
+                    text={intl.get('footer.guides')}
+                    onClick={() => window.open(GUIDES_LINK)}
+                    labelElement={<Icon icon={'share'} iconSize={16} />}
+                  />
+                  <MenuItem
+                    text={intl.get('support')}
+                    onClick={() => window.open(SUPPORT_LINK)}
+                    labelElement={<Icon icon={'share'} iconSize={16} />}
+                  />
+                  <MenuItem
+                    text={'Keyboard shortcuts'}
+                    onClick={() => openDialog(DialogsName.KeyboardShortcutForm)}
+                  />
+                </Menu>
+              }
+            >
+              <Button
+                className={Classes.MINIMAL}
+                aria-label="Help"
+                icon={<Icon icon={'help-24'} iconSize={20} />}
+                text={<T id={'help'} />}
+              />
+            </Popover2>
+            <NavbarDivider />
+          </NavbarGroup>
+        </Navbar>
+
+        <div className="dashboard__topbar-user">
+          <DashboardTopbarUser />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default compose(
+  withUniversalSearchActions,
+  withDashboard(({ pageTitle, pageHint, editViewId, sidebarExpended }) => ({
+    pageTitle,
+    editViewId,
+    sidebarExpended,
+    pageHint,
+  })),
+  withDashboardActions,
+  withDialogActions,
+)(DashboardTopbar);

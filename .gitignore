@@ -1,0 +1,54 @@
+node_modules/
+# A node_modules symlink (as git worktrees use) is a file, which "node_modules/" does not match
+node_modules
+.DS_Store
+
+# Local design exports
+Stewardry logo design concepts/
+
+# Archives, whatever they are and wherever they land.
+#
+# The pre-commit hook runs `git add -A`, so anything left in the working tree
+# joins the next commit whoever makes it and whatever they thought they were
+# committing. Archives are the ones that turn up by accident — a downloaded
+# attachment, a design export, a vendor bundle — and they are the ones nobody
+# notices in a diff, because a diff of a zip is one unreadable line.
+#
+# Nothing in this repository is delivered as a zip, so ignoring the extension
+# outright costs nothing. A genuine one can still be added deliberately with
+# `git add -f`, which is the right amount of friction for a binary blob.
+*.zip
+
+# Docker volumes data directory
+/data
+
+# Production env file 
+.env
+
+test-results/
+.qodo
+
+# Playwright shared auth state (regenerated per run by globalSetup)
+e2e/.auth/
+
+
+.pnpm-store
+
+# The server_e2e CI job's MariaDB and Redis (scripts/ci-e2e-services.sh)
+.ci-e2e-services/
+.ci-e2e-run/
+
+# Internal deployment notes: real hostnames, addresses and credentials paths.
+# The committed deployment docs are sanitized; keep site-specific values in a
+# *.local.md alongside them, which is never committed.
+docs/deployment/*.local.md
+
+# Private planning and agent-tooling docs: they reference the closed-source
+# marketplace apps and the private GitLab tracker, which must not appear in
+# this public repo. Keep them local only.
+docs/agents
+docs/plans
+CLAUDE.local.md
+
+# Local server output (docs/agents/local-dev.md)
+.server.log

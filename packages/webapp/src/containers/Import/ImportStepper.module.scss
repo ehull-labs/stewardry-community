@@ -1,0 +1,37 @@
+.content {
+  --border-color: #DCE0E5;
+  
+  :global(.bp4-dark) & {
+    --border-color: var(--color-dark-gray5);    
+  }
+  margin-top: 0;
+  margin-bottom: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.root {
+  
+}
+
+.items {
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  padding: 32px 20px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 639px) {
+  .items {
+    width: 100%;
+    padding: 20px 16px 0;
+    gap: 8px;
+
+    > button {
+      min-width: 0;
+      gap: 6px;
+      padding: 0;
+    }
+  }
+}

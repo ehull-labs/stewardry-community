@@ -1,0 +1,118 @@
+@import 'src/style/_base.scss';
+
+// The shell below tablet width: content full-width, sidebar as an overlay drawer.
+//
+// Transform-based rather than width-animated so opening never reflows the
+// page behind it, and the drawer sits above the topbar because a menu that
+// opens underneath the bar that opened it reads as broken.
+
+.dashboard-compact-shell {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-width: 0;
+  background: var(--color-dashboard-insider-background);
+
+  &__content {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  &__sidebar {
+    position: fixed;
+    // Below the topbar, not over it. A drawer that covers the button that
+    // opened it strands the user: the same tap must always close it.
+    inset: var(--dashboard-topbar-height) auto 0 0;
+    width: 264px;
+    max-width: 84vw;
+    z-index: 30;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      visibility 0s linear 200ms;
+    will-change: transform;
+    pointer-events: none;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 20px 44px rgba(13, 44, 69, 0.32);
+
+    &.is-open {
+      visibility: visible;
+      transform: translateX(0);
+      transition-delay: 0s;
+      pointer-events: auto;
+    }
+
+    // The sidebar's own mini-mode hover tricks do not apply in a drawer.
+    .sidebar {
+      width: 100%;
+      height: calc(100% - 44px);
+    }
+  }
+
+  &__backdrop {
+    position: fixed;
+    inset: var(--dashboard-topbar-height) 0 0 0;
+    z-index: 29;
+    background: rgba(13, 44, 69, 0.42);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__sidebar {
+      transition: none;
+    }
+  }
+}
+
+// Guardrails for every screen size: the page itself never pans sideways;
+// anything wide scrolls inside its own container instead.
+html,
+body,
+#root {
+  overflow-x: clip;
+}
+
+@media (max-width: ($bp-phone - 1px)) {
+  // 16px inputs stop iOS zooming the page on focus; 44px is the touch floor.
+  // The body prefix is deliberate: Blueprint's .bp4-button.bp4-large sets
+  // min-height 36px at equal specificity and later source order, so without
+  // it the "large" buttons — the empty-state CTAs — were the small ones.
+  body .bp4-input,
+  body .bp4-button:not(.bp4-small) {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .bp4-menu-item {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+.dashboard-compact-shell__close {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  background: var(--color-stewardry-petrol-deep);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
+}
+.dashboard-compact-shell__sidebar .sidebar-subpanel {
+  top: 44px;
+  height: calc(100% - 44px);
+}

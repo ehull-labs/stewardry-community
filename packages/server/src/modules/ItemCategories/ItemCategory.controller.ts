@@ -1,0 +1,141 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  Post,
+  Put,
+  Query,
+} from '@nestjs/common';
+import { ItemCategoryApplication } from './ItemCategory.application';
+import { GetItemCategoriesResponse } from './ItemCategory.interfaces';
+import {
+  ApiExtraModels,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+  getSchemaPath,
+} from '@nestjs/swagger';
+import {
+  CreateItemCategoryDto,
+  EditItemCategoryDto,
+} from './dtos/ItemCategory.dto';
+import { GetItemCategoriesQueryDto } from './dtos/GetItemCategoriesQuery.dto';
+import { ItemCategoryResponseDto } from './dtos/ItemCategoryResponse.dto';
+import {
+  BulkDeleteItemCategoriesDto,
+  ValidateBulkDeleteItemCategoriesResponseDto,
+} from './dtos/BulkDeleteItemCategories.dto';
+import { ApiCommonHeaders } from '@/common/decorators/ApiCommonHeaders';
+import { ScopeResource } from '@/modules/Auth/scopes/ScopeResource.decorator';
+import { ApiScope } from '@/common/types/Scopes';
+import { RequireRolePermission } from '@/modules/Roles/RequirePermission.decorator';
+import { AbilitySubject } from '@/modules/Roles/Roles.types';
+import { WithoutRolePermission } from '@/modules/Roles/WithoutRolePermission.decorator';
+
+@Controller('item-categories')
+@ScopeResource({ read: ApiScope.ItemsRead, write: ApiScope.ItemsWrite })
+@ApiTags('Item Categories')
+@ApiExtraModels(ItemCategoryResponseDto)
+@ApiExtraModels(ValidateBulkDeleteItemCategoriesResponseDto)
+@ApiCommonHeaders()
+export class ItemCategoryController {
+  constructor(
+    private readonly itemCategoryApplication: ItemCategoryApplication,
+  ) {}
+
+  @Post()
+  @RequireRolePermission('Create', AbilitySubject.Item)
+  @ApiOperation({ summary: 'Create a new item category.' })
+  async createItemCategory(@Body() itemCategoryDTO: CreateItemCategoryDto) {
+    return this.itemCategoryApplication.createItemCategory(itemCategoryDTO);
+  }
+
+  @Get()
+  @WithoutRolePermission('reference data that forms across the app read')
+  @ApiOperation({ summary: 'Retrieves the item categories.' })
+  @ApiResponse({
+    status: 200,
+    description: 'The item categories have been successfully retrieved.',
+    schema: {
+      type: 'array',
+      items: { $ref: getSchemaPath(ItemCategoryResponseDto) },
+    },
+  })
+  async getItemCategories(
+    @Query() filterDTO: GetItemCategoriesQueryDto,
+  ): Promise<GetItemCategoriesResponse> {
+    return this.itemCategoryApplication.getItemCategories(filterDTO);
+  }
+
+  @Put(':id')
+  @RequireRolePermission('Edit', AbilitySubject.Item)
+  @ApiOperation({ summary: 'Edit the given item category.' })
+  async editItemCategory(
+    @Param('id') id: number,
+    @Body() itemCategoryDTO: EditItemCategoryDto,
+  ) {
+    return this.itemCategoryApplication.editItemCategory(id, itemCategoryDTO);
+  }
+
+  @Get(':id')
+  @WithoutRolePermission('reference data that forms across the app read')
+  @ApiOperation({ summary: 'Retrieves the item category details.' })
+  @ApiResponse({
+    status: 200,
+    description: 'The item category details have been successfully retrieved.',
+    schema: { $ref: getSchemaPath(ItemCategoryResponseDto) },
+  })
+  async getItemCategory(@Param('id') id: number) {
+    return this.itemCategoryApplication.getItemCategory(id);
+  }
+
+  @Post('validate-bulk-delete')
+  @RequireRolePermission('Delete', AbilitySubject.Item)
+  @HttpCode(200)
+  @ApiOperation({
+    summary:
+      'Validates which item categories can be deleted and returns counts of deletable and non-deletable item categories.',
+  })
+  @ApiResponse({
+    status: 200,
+    description:
+      'Validation completed. Returns counts and IDs of deletable and non-deletable item categories.',
+    schema: {
+      $ref: getSchemaPath(ValidateBulkDeleteItemCategoriesResponseDto),
+    },
+  })
+  async validateBulkDeleteItemCategories(
+    @Body() bulkDeleteDto: BulkDeleteItemCategoriesDto,
+  ): Promise<ValidateBulkDeleteItemCategoriesResponseDto> {
+    return this.itemCategoryApplication.validateBulkDeleteItemCategories(
+      bulkDeleteDto.ids,
+    );
+  }
+
+  @Post('bulk-delete')
+  @RequireRolePermission('Delete', AbilitySubject.Item)
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Deletes multiple item categories in bulk.' })
+  @ApiResponse({
+    status: 200,
+    description: 'The item categories have been successfully deleted.',
+  })
+  async bulkDeleteItemCategories(
+    @Body() bulkDeleteDto: BulkDeleteItemCategoriesDto,
+  ): Promise<void> {
+    return this.itemCategoryApplication.bulkDeleteItemCategories(
+      bulkDeleteDto.ids,
+      { skipUndeletable: bulkDeleteDto.skipUndeletable ?? false },
+    );
+  }
+
+  @Delete(':id')
+  @RequireRolePermission('Delete', AbilitySubject.Item)
+  @ApiOperation({ summary: 'Delete the given item category.' })
+  async deleteItemCategory(@Param('id') id: number) {
+    return this.itemCategoryApplication.deleteItemCategory(id);
+  }
+}

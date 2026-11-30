@@ -1,0 +1,61 @@
+{
+  "$comment": "Expected tax year cases shared by the server (packages/server/src/utils/tax-year.ts, its tax-year.spec.ts) and the webapp (packages/webapp/src/utils/tax-year.ts, its __tests__/tax-year.spec.ts). Both specs run every case, so the two implementations cannot drift apart silently. A tax year runs from 6 April to 5 April and is read from the calendar date alone: any time of day or offset after the date is ignored.",
+  "taxYearOf": [
+    {
+      "date": "2026-04-05",
+      "expected": { "start": "2025-04-06", "end": "2026-04-05" }
+    },
+    {
+      "date": "2026-04-06",
+      "expected": { "start": "2026-04-06", "end": "2027-04-05" }
+    },
+    {
+      "date": "2026-12-31",
+      "expected": { "start": "2026-04-06", "end": "2027-04-05" }
+    },
+    {
+      "date": "2027-01-01",
+      "expected": { "start": "2026-04-06", "end": "2027-04-05" }
+    },
+    {
+      "date": "2026-03-31",
+      "expected": { "start": "2025-04-06", "end": "2026-04-05" }
+    },
+    {
+      "date": "2026-04-01",
+      "expected": { "start": "2025-04-06", "end": "2026-04-05" }
+    },
+    {
+      "date": "2024-02-29",
+      "expected": { "start": "2023-04-06", "end": "2024-04-05" }
+    },
+    {
+      "date": "2024-04-05",
+      "expected": { "start": "2023-04-06", "end": "2024-04-05" }
+    },
+    {
+      "date": "2024-04-06",
+      "expected": { "start": "2024-04-06", "end": "2025-04-05" }
+    },
+    {
+      "date": "2028-02-29",
+      "expected": { "start": "2027-04-06", "end": "2028-04-05" }
+    },
+    {
+      "date": "2000-04-06",
+      "expected": { "start": "2000-04-06", "end": "2001-04-05" }
+    },
+    {
+      "date": "2026-04-05 23:59:59",
+      "expected": { "start": "2025-04-06", "end": "2026-04-05" }
+    },
+    {
+      "date": "2026-04-05T23:30:00.000Z",
+      "expected": { "start": "2025-04-06", "end": "2026-04-05" }
+    },
+    {
+      "date": "2026-04-06T00:30:00+01:00",
+      "expected": { "start": "2026-04-06", "end": "2027-04-05" }
+    }
+  ]
+}

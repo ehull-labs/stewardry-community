@@ -1,0 +1,29 @@
+{
+  "id": "/",
+  "name": "Stewardry",
+  "short_name": "Stewardry",
+  "description": "Accounting and tax filing software for UK companies",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "/favicons/stewardry.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "/favicons/stewardry-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/favicons/stewardry-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#123B5C",
+  "background_color": "#ffffff"
+}

@@ -1,0 +1,51 @@
+// @ts-nocheck
+import { Button, Intent } from '@blueprintjs/core';
+import * as R from 'ramda';
+import styles from './BankRulesLandingEmptyState.module.scss';
+import { EmptyStatus, Can, FormattedMessage as T } from '@/components';
+import { AbilitySubject, BankRuleAction } from '@/constants/abilityOption';
+import { DialogsName } from '@/constants/dialogs';
+import { withDialogActions } from '@/containers/Dialog/withDialogActions';
+
+function BankRulesLandingEmptyStateRoot({
+  // #withDialogAction
+  openDialog,
+}) {
+  const handleNewBtnClick = () => {
+    openDialog(DialogsName.BankRuleForm);
+  };
+
+  return (
+    <EmptyStatus
+      title={'Create rules to categorise bank transactions automatically'}
+      description={
+        <p>
+          Bank rules will run automatically to categorise the incoming bank
+          transactions under the conditions you set up.
+        </p>
+      }
+      action={
+        <>
+          <Can I={BankRuleAction.Create} a={AbilitySubject.BankRule}>
+            <Button
+              intent={Intent.PRIMARY}
+              large={true}
+              onClick={handleNewBtnClick}
+            >
+              New Bank Rule
+            </Button>
+
+            <Button intent={Intent.NONE} large={true}>
+              <T id={'learn_more'} />
+            </Button>
+          </Can>
+        </>
+      }
+      classNames={{ root: styles.root }}
+    />
+  );
+}
+
+export const BankRulesLandingEmptyState = R.compose(withDialogActions)(
+  BankRulesLandingEmptyStateRoot,
+);

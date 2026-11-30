@@ -1,0 +1,105 @@
+import { Spinner } from '@blueprintjs/core';
+import { Button } from '@blueprintjs/core';
+import { Link } from 'react-router-dom';
+import styled from 'styled-components';
+
+export function AuthenticationLoadingOverlay() {
+  return (
+    <AuthOverlayRoot>
+      <Spinner size={50} />
+    </AuthOverlayRoot>
+  );
+}
+
+const AuthOverlayRoot = styled.div`
+  --x-color-background: rgba(252, 253, 255, 0.5);
+
+  .bp4-dark & {
+    --x-color-background: rgba(37, 42, 49, 0.6);
+  }
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: var(--x-color-background);
+  display: flex;
+  justify-content: center;
+`;
+
+export const AuthInsiderContent = styled.main`
+  position: relative;
+`;
+export const AuthInsiderCard = styled.div<{ textAlign?: string }>`
+  --x-color-background: #fff;
+  --x-color-border: #d5d5d5;
+
+  .bp4-dark & {
+    --x-color-background: var(--color-dark-gray2);
+    --x-color-border: rgba(255, 255, 255, 0.1);
+  }
+  border: 1px solid var(--x-color-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  padding: 26px 22px;
+  background: var(--x-color-background);
+  border-radius: 3px;
+  text-align: ${({ textAlign }) => textAlign || 'inherit'};
+`;
+
+export const AuthInsiderCopyright = styled.div`
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+  margin-top: 1.2rem;
+`;
+
+export const AuthFooterLinks = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+  margin-top: 1rem;
+`;
+
+export const AuthFooterLink = styled.p`
+  --x-color-text: #666;
+
+  .bp4-dark & {
+    --x-color-text: rgba(255, 255, 255, 0.75);
+  }
+  color: var(--x-color-text);
+  margin: 0;
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+`;
+
+// Authentication cards can place a link directly after explanatory copy.
+// Keep the underline so it remains distinguishable from nearby body text
+// when colour contrast alone is not enough.
+export const AuthInlineLink = styled(Link)`
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+`;
+
+export const AuthHeading = styled.h1`
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0 0 24px;
+`;
+
+export const AuthSubmitButton = styled(Button)`
+  margin-top: 20px;
+
+  &.bp4-intent-primary {
+    background-color: var(--color-primary);
+
+    &:disabled,
+    &.bp4-disabled {
+      background-color: var(--color-button-disabled-background);
+    }
+  }
+`;

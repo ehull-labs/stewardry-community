@@ -1,0 +1,58 @@
+// Noto Sans
+// -------------------------------------
+@font-face {
+  font-family: Noto Sans;
+  src:
+    local('Noto Sans'),
+    url('@/style/fonts/NotoSans-Latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+// Segoe UI Arabic
+// -------------------------------------
+//  Segoe UI Arabic - Regular
+@font-face {
+  font-family: 'Segoe UI';
+  src:
+    local('Noto Sans'),
+    url('@/style/fonts/SegoeArabicUI-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+//  Segoe UI Arabic - Bold
+@font-face {
+  font-family: 'Segoe UI';
+  src:
+    local('Noto Sans'),
+    url('@/style/fonts/SegoeArabicUI-Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+// Segoe UI Arabic - Semi Bold
+@font-face {
+  font-family: 'Segoe UI';
+  src:
+    local('Noto Sans'),
+    url('@/style/fonts/SegoeArabicUI-SemiBold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+// Noto Serif — the wordmark face of the Coin Stamp identity. Bold only: it
+// sets one word, and shipping weights nothing uses is bytes for no one.
+@font-face {
+  font-family: Noto Serif;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    local('Noto Serif Bold'),
+    local('Noto Serif'),
+    url('@/style/fonts/NotoSerif-Bold.woff2') format('woff2');
+}

@@ -1,0 +1,59 @@
+.stewardry-analytics-settings {
+  position: fixed;
+  // Under Blueprint's overlays (20), so an open dialog stays fully usable.
+  z-index: 18;
+  right: 16px;
+  bottom: 12px;
+  border: 0;
+  background: transparent;
+  color: #5c7080;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stewardry-analytics-settings:focus-visible {
+  outline: 2px solid #2d72d2;
+  outline-offset: 2px;
+}
+
+.stewardry-analytics-settings:hover {
+  color: #182026;
+}
+
+.stewardry-analytics-settings,
+.stewardry-analytics-consent button {
+  touch-action: manipulation;
+}
+
+.stewardry-analytics-consent {
+  position: fixed;
+  z-index: 19;
+  right: 16px;
+  bottom: 16px;
+  width: min(calc(100vw - 32px), 448px);
+  padding: 20px;
+  border: 1px solid #d8e1e8;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(16 22 26 / 20%);
+  color: #182026;
+}
+
+.stewardry-analytics-consent h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.stewardry-analytics-consent p {
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.stewardry-analytics-consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

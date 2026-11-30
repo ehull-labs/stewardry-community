@@ -1,0 +1,68 @@
+@import '../../_base.scss';
+
+.page-form--item {
+  $self: '.page-form';
+  padding: 20px;
+  min-width: 0;
+
+  .bp4-form-group {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 14px;
+
+    &.bp4-inline {
+      .bp4-label {
+        min-width: 140px;
+      }
+    }
+    .bp4-form-content {
+      width: 100%;
+    }
+  }
+
+  .form-group--sellable,
+  .form-group--purchasable {
+    margin-bottom: 1rem;
+  }
+
+  .form-group--purchase-description,
+  .form-group--sell-description {
+    textarea {
+      width: 100%;
+    }
+  }
+
+  .bp4-tooltip-indicator {
+    border-bottom: 1px dashed var(--color-stewardry-ruled);
+  }
+}
+
+@media (max-width: ($bp-tablet - 1px)) {
+  .page-form--item {
+    padding: 16px;
+
+    .bp4-form-group {
+      max-width: 100%;
+
+      &.bp4-inline {
+        .bp4-label {
+          min-width: 0;
+        }
+      }
+    }
+
+    .bp4-control-group,
+    .bp4-form-content,
+    .bp4-input-group,
+    .form-group--select-list {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+}
+
+@media (max-width: ($bp-phone - 1px)) {
+  .page-form--item {
+    padding: 12px;
+  }
+}
